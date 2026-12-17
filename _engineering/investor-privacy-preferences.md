@@ -1,0 +1,9 @@
+# Investor sharing preferences and revocation
+
+[Issue #3](https://github.com/blocktransfer/website/issues/3). Internal design review only. This branch changes no privacy policy, production API, customer record or vendor.
+
+First map authorized sharing events separately from investor-requested disclosures. For each event, obtain owner approval for purpose, recipient category, permitted fields, source, authority, effective time, retention, exceptions and revocability. Legal/compliance must review any NOBO/OBO statements and how [Regulation S-P](https://www.ecfr.gov/current/title-17/chapter-II/part-248) applies before writing public language. Do not assume an issuer's previous transmission gives a perpetual right to access later data. Do not publish conclusions drawn from an unpublished blog or any customer record.
+
+Recommended backend contract: one authenticated, idempotent preference update with actor, investor and scoped preference IDs, effective time, version and audit event. Deny cross-investor reads/writes, minimize identifiers in logs, and record old/new state rather than sending raw PII through event streams. A revocation applies prospectively only as the approved rules permit; separate the review of past disclosures, legally required processing, and in-flight requests. Show an approved confirmation and effective time in the investor interface, without allowing the marketing site to query the identity store.
+
+Before release, verify with synthetic data: two investors and two issuers, unauthorized cross-tenant requests, duplicate revocation, revocation during a pending transfer, retry/audit correctness, and a verified rollback. Integration in the Syndicate API and a reviewed policy edit remain separate steps; this branch does not grant access or document what current operations actually do.
