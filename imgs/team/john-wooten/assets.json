@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "portraits": {
+    "original": "../john-wooten.png",
+    "web": "../john-wooten-min.png",
+    "email": "../john-wooten-email.png"
+  }
+}
