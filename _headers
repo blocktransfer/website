@@ -1,3 +1,19 @@
-/*.toml
+/.well-known/stellar.toml
+  Content-Type: text/plain; charset=utf-8
+  Access-Control-Allow-Origin: *
+
+/assets/bond-testing.toml
+  Content-Type: text/plain
+  Access-Control-Allow-Origin: *
+
+/meetings/active.toml
+  Content-Type: text/plain
+  Access-Control-Allow-Origin: *
+
+/meetings/archive/1846058.toml
+  Content-Type: text/plain
+  Access-Control-Allow-Origin: *
+
+/splits/1846058DEMO.toml
   Content-Type: text/plain
   Access-Control-Allow-Origin: *
